@@ -45,13 +45,13 @@
 
 5.在不同的硬件上运行时，如果电机不能运行或者运行一会就停止，请调整一下PI参数，修改PMSM_Control_Core/PI_Controller.h里的GenerateFunction_PIController各项参数(可以参考一下文档,整定电流环和转速环)，修改PMSM_Control_Core/EKF.c里面的Q，R矩阵(或其它观测器的参数)
 
-6.考虑到每个硬件版本不同，需要进行非线性补偿，包括死区补偿、导通电阻以及反向导通压降等，请根据实际情况适当增加电机的相电阻Rs以及修改DeadTimeComp进行补偿(实测补偿后12V和500rad/s给定下可以跑到5W功率，但是未补偿时只能跑到4W)
+6.考虑到每个硬件版本不同，需要进行非线性补偿，包括死区补偿、导通电阻以及反向导通压降等(V1只进行极其简单的补偿)，请根据实际情况适当增加电机的相电阻Rs以及修改DeadTimeComp进行补偿(实测补偿后12V和500rad/s给定下可以跑到5W功率，但是未补偿时只能跑到4W)
 
 ## 📈 **运行以及波形查看**
 
 ![运行时波形](images/运行时波形.png)
 
-本代码使用VOFA+作为波形查看器，协议为JustFloat，由于代码中使用USB虚拟串口，所以波特率可以任意设置。在USB_JustFloat.h/.c 里调整singleDataLength和USB_data[USB_DataRecordIndex++]=xxx，可以看到你想要了解的各种运行参数，但是建议singleDataLength不能设置太大，不然发送速率跟不上数据生成的速率，MCU会卡死，电机转不起来。
+本代码使用VOFA+作为波形查看器，协议为JustFloat，由于代码中使用USB虚拟串口，所以波特率可以任意设置。在USB_JustFloat.h/.c 里调整singleDataLength(经测试最大为8@单周期发送或16@每两个周期发一次)和USB_data[USB_DataRecordIndex++]=xxx，可以看到你想要了解的各种运行参数，但是建议singleDataLength不能设置太大，不然发送速率跟不上数据生成的速率，MCU会卡死，电机转不起来。
 
 注意这个评估板电流采样有一两个小的尖峰毛刺，在代码stm32g4xx_it.c的void ADC1_2_IRQHandler(void)使用五点中值滤波去除了，但是会造成波形有一点小的失真，如果你使用的硬件没有这种问题，你可以去除掉中值滤波的过程（或者改用IIR滤波，代码中已经有对应的实现，只是没有用到），以获得更准确的波形和控制效果
 

@@ -16,7 +16,7 @@
 
 
 #if USB_RECORD_DIVIDER==1
-#define singleDataLength 9 //单次记录需要的数据长度,注意这里要算上帧尾(以float为单位)
+#define singleDataLength 8 //单次记录需要的数据长度,注意这里要算上帧尾(以float为单位)
 #define USB_HalfDataCount 100//填充数据的一半数量
 #define USB_HalfDataLength (singleDataLength*USB_HalfDataCount)//填充数据的一半长度
 #define USB_MaxDataRecordLength (USB_HalfDataLength*2)//当数据每被填满一半，就发送一次数据
@@ -32,7 +32,6 @@ void recordRunningData() {
     USB_data[USB_DataRecordIndex++]=Speed_PIstate.Set;
     USB_data[USB_DataRecordIndex++]=Speed_PIstate.Measure;
     USB_data[USB_DataRecordIndex++]=ClarkePark.ipark.Valpha_O;
-    USB_data[USB_DataRecordIndex++]=st_smo_pll_est.E_alpha_O;
     USB_data[USB_DataRecordIndex++]=*((float*)&tail[0]);
     if (USB_DataRecordIndex==USB_HalfDataLength) {
         CDC_Transmit_FS((uint8_t*)USB_data,USB_HalfDataLength*4);
@@ -44,7 +43,7 @@ void recordRunningData() {
 }
 #elif USB_RECORD_DIVIDER==2
 
-#define singleDataLength 18 //单次记录需要的数据长度,注意这里要算上帧尾(以float为单位)
+#define singleDataLength 16 //单次记录需要的数据长度,注意这里要算上帧尾(以float为单位)
 #define USB_HalfDataCount 100//填充数据的一半数量
 #define USB_HalfDataLength (singleDataLength*USB_HalfDataCount)//填充数据的一半长度
 #define USB_MaxDataRecordLength (USB_HalfDataLength*2)//当数据每被填满一半，就发送一次数据
@@ -56,31 +55,28 @@ void recordRunningData() {
     static int divCount=0;//每两次记录一次,这里加个变量记录到底达到两次没有
     divCount=(divCount+1)%USB_RECORD_DIVIDER;
     if (divCount==0) {
-        USB_data[USB_DataRecordIndex++]=Iq_PIstate.Set;
-        USB_data[USB_DataRecordIndex++]=Iq_PIstate.Measure;
-        USB_data[USB_DataRecordIndex++]=Iq_PIstate.Output;
+        USB_data[USB_DataRecordIndex++]=Iq_PIstate.Set;//0
+        USB_data[USB_DataRecordIndex++]=Iq_PIstate.Measure;//1
+        USB_data[USB_DataRecordIndex++]=Iq_PIstate.Output;//2
 
-        USB_data[USB_DataRecordIndex++]=Id_PIstate.Set;
-        USB_data[USB_DataRecordIndex++]=Id_PIstate.Measure;
-        USB_data[USB_DataRecordIndex++]=Id_PIstate.Output;
+        USB_data[USB_DataRecordIndex++]=Id_PIstate.Set;//3
+        USB_data[USB_DataRecordIndex++]=Id_PIstate.Measure;//4
+        USB_data[USB_DataRecordIndex++]=Id_PIstate.Output;//5
 
-        USB_data[USB_DataRecordIndex++]=Speed_PIstate.Set;
-        USB_data[USB_DataRecordIndex++]=Speed_PIstate.Measure;
+        USB_data[USB_DataRecordIndex++]=Speed_PIstate.Set;//6
+        USB_data[USB_DataRecordIndex++]=Speed_PIstate.Measure;//7
 
-        USB_data[USB_DataRecordIndex++]=ClarkePark.ipark.Valpha_O;
-        USB_data[USB_DataRecordIndex++]=ClarkePark.ipark.Vbeta_O;
+        USB_data[USB_DataRecordIndex++]=ClarkePark.ipark.Valpha_O;//8
+        USB_data[USB_DataRecordIndex++]=ClarkePark.ipark.Vbeta_O;//9
 
-        USB_data[USB_DataRecordIndex++]=smo_pll_est.Espeed_O;
-        USB_data[USB_DataRecordIndex++]=smo_pll_est.Etheta_O;
-        extern uint8_t IF_Start_Step;
+        USB_data[USB_DataRecordIndex++]=ekf_est.Espeed_O;//10
+        USB_data[USB_DataRecordIndex++]=ekf_est.Etheta_O;//11
         extern float IF_ETheta;//IF角度
         extern float IF_ESpeed;//IF速度
-        USB_data[USB_DataRecordIndex++]=IF_Start_Step;
-        USB_data[USB_DataRecordIndex++]=IF_ETheta;
-        USB_data[USB_DataRecordIndex++]=IF_ESpeed;
+        USB_data[USB_DataRecordIndex++]=IF_ETheta;//12
+        USB_data[USB_DataRecordIndex++]=IF_ESpeed;//13
 
-        USB_data[USB_DataRecordIndex++]=ClarkePark.clarke.Ia_I;
-        USB_data[USB_DataRecordIndex++]=ClarkePark.ipark.Theta_I;
+        USB_data[USB_DataRecordIndex++]=ClarkePark.ipark.Theta_I;//14
 
 
         USB_data[USB_DataRecordIndex++]=*((float*)&tail[0]);

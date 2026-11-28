@@ -104,7 +104,7 @@ int main(void)
   MX_ADC1_Init();
   MX_USB_Device_Init();
   /* USER CODE BEGIN 2 */
-
+  HAL_Delay(2000);//延迟两秒启动
   //初始化EKF
   EKF_init();
   //初始化FluxObserver

@@ -59,9 +59,9 @@
 */
 uint8_t IF_Start_Step=0;
 static const float IF_IqCurrentTarget=0.6f;//IF强拖电流最终给定(给定Iq电流环最终值,单位A)
-static const float IF_IqCurrentAcceleration=0.2f;//IF强拖电流增加速度(A/s)
+static const float IF_IqCurrentAcceleration=50.f;//IF强拖电流增加速度(A/s)
 float IF_IqCurrent=0.0f;//IF强拖电流实际值(Iq给定值以每秒IF_IqCurrentAcceleration的速度增加,慢慢上升直到IF_IqCurrentTarget)
-static const float IF_Acceleration=100.f;//IF加速度(表示强拖速度增加的速度，单位rad/s^2)
+static const float IF_Acceleration=200.f;//IF加速度(表示强拖速度增加的速度，单位rad/s^2)
 static const float IF_Target_Speed=500.f;//IF目标速度(表示结束强拖应该达到的速度,即IF_Start_Step何时变为1的阈值,单位rad/s)
 float IF_ETheta=0.0f;//IF角度
 float IF_ESpeed=0.0f;//IF速度
@@ -413,7 +413,7 @@ void ADC1_2_IRQHandler(void)
   /*
    * 执行一次dq电流环，获取Udq电压给定
    */
-  if (Id_PIstate.Set>=0.f)Id_PIstate.Set-=0.00001f;
+  if (Id_PIstate.Set>=0.f)Id_PIstate.Set-=0.001f;
   else Id_PIstate.Set=0.f;
   //使用暂时不要使用弱磁，Id_PIstate.Set=GetIdSet_Weak(Speed_PIstate.Set,Speed_PIstate.Measure);
   Id_PIstate.Measure=id_lowpass;
