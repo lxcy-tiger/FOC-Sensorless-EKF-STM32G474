@@ -51,11 +51,11 @@ GenerateFunction_PIController(Iq,Current_P_VAL,Current_I_Ts_VAL,6.5f,-6.5f,1)
 GenerateFunction_PIController(Speed,Speed_P_VAL, Speed_I_Ts_VAL,1.0f,-1.0f,1)
 
 
-GenerateFunction_PIController(FluxObserver_PLLSpeed,64404.56f,200.14f,3000,-3000,0)
+GenerateFunction_PIController(FluxObserver_PLLSpeed,44832.87f,258.84f,3000,-3000,0)
 
-GenerateFunction_PIController(SMO_PLLSpeed,1398.38,48.89,3000,-3000,0)
+GenerateFunction_PIController(SMO_PLLSpeed,216.51f,3.13f,3000,-3000,0)
 
-GenerateFunction_PIController(ST_SMO_PLLSpeed,1398.38,48.89,3000,-3000,0)
+GenerateFunction_PIController(ST_SMO_PLLSpeed,216.51f,3.13f,3000,-3000,0)
 
 
 
