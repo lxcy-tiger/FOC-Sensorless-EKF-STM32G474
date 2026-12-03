@@ -276,7 +276,7 @@ void ADC1_2_IRQHandler(void)
   ClarkePark.clarke.Ic_I=Ic;
   Clarke_transform(&ClarkePark.clarke);
 
-  const int Observer=0;//0表示使用EKF,1表示使用FluxObserver-PLL,2表示使用SMO-PLL,3表示使用ST-SMO_PLL
+  const int Observer=1;//0表示使用EKF,1表示使用FluxObserver-PLL,2表示使用SMO-PLL,3表示使用ST-SMO_PLL
   float Espeed=0;
   float Etheta=0;
   static float Valpha_last=0.0f;
@@ -435,15 +435,15 @@ void ADC1_2_IRQHandler(void)
   Vbeta_last=ClarkePark.ipark.Vbeta_O;
 
   /*
-  * dq电流解耦与反电动势前馈
+  * dq电流解耦与反电动势前馈(IF启动时不应启用它，原因并不是它和IF启动不兼容，而是我还没有推导开启前馈时，IF启动对应应该重置积分为多少)
   * 根据公式：
   * ud=Rsid+Ld(did/dt)-weLqiq
   * uq=Rsiq+Lq(diq/dt)+we(Ldid+flux)
   * 可知这里得到的dq电流环输出ud,uq，并不能准确反映id或者iq的大小,通常这里可以减去耦合项we*xxx
   */
   static const uint8_t use_decoupling=0;//是否使用前馈解耦
-  const float ud_decoupling=use_decoupling ? -Espeed*Ls*Iq_PIstate.Measure : 0;
-  const float uq_decoupling=use_decoupling ? Espeed*(Ls*Id_PIstate.Measure+flux) : use_decoupling;
+  const float ud_decoupling=use_decoupling ? -Espeed*Ls*Iq_PIstate.Set : 0;
+  const float uq_decoupling=use_decoupling ? Espeed*(Ls*Id_PIstate.Set+flux) : use_decoupling;
 
   /*
    * 执行一次反park，获取Ualpha和Ubeta

@@ -42,12 +42,12 @@ struct PI_Controller_t {
         NAME->Output = output; \
     } \
     extern struct PI_Controller_t NAME##_PIstate;
-#define Current_P_VAL 12.566f
-#define Current_I_Ts_VAL 1.727825f
+#define Current_P_VAL 6.98132f
+#define Current_I_Ts_VAL 0.96f
 GenerateFunction_PIController(Id,Current_P_VAL,Current_I_Ts_VAL,6.5f,-6.5f,1)
 GenerateFunction_PIController(Iq,Current_P_VAL,Current_I_Ts_VAL,6.5f,-6.5f,1)
-#define Speed_P_VAL 0.004979f
-#define Speed_I_Ts_VAL 7.823e-5f
+#define Speed_P_VAL 0.002489f
+#define Speed_I_Ts_VAL 4.88e-6f
 GenerateFunction_PIController(Speed,Speed_P_VAL, Speed_I_Ts_VAL,1.0f,-1.0f,1)
 
 
